@@ -537,6 +537,70 @@
         .page-jump a:hover { color: var(--primary); border-color: rgba(0,212,255,0.4); }
         /* keep headings clear of the fixed navbar when jumped to */
         #about, #experience, #skills, #education, #leadership { scroll-margin-top: 80px; }
+        /* ── CPA journey ──
+           To move on a section: is-next becomes is-done, the one after it becomes
+           is-next, then update the status labels and the count in the heading. */
+        .cpa { margin-top: 5rem; padding: 2.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; }
+        .cpa-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem 2rem; margin-bottom: 2.75rem; }
+        .cpa-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; }
+        .cpa-count { color: var(--text-muted); font-size: 0.9rem; }
+        .cpa-count strong { color: var(--primary); font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; margin-right: 0.25rem; }
+        .cpa-track { --node: 88px; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); }
+        .cpa-step { position: relative; text-align: center; padding: 0 0.5rem; }
+        /* the stretch of road from this stop to the next one */
+        .cpa-step:not(:last-child)::before, .cpa-step.is-done::after {
+            content: ''; position: absolute; top: calc(var(--node) / 2 - 1px);
+            left: calc(50% + var(--node) / 2 + 10px); width: calc(100% - var(--node) - 20px);
+        }
+        .cpa-step:not(:last-child)::before { border-top: 2px dashed #3d3d58; }
+        .cpa-step.is-done::after {
+            height: 4px; margin-top: -1px; border-radius: 2px; background: var(--gradient);
+            box-shadow: 0 0 14px rgba(0,212,255,0.45);
+            transform-origin: left top; transition: transform 1.2s ease 0.2s;
+        }
+        .cpa-track.waiting .is-done::after { transform: scaleX(0); }
+        .cpa-node {
+            position: relative; width: var(--node); height: var(--node); margin: 0 auto 1.25rem;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700;
+            background: var(--bg); border: 2px solid #3d3d58; color: var(--text-muted);
+        }
+        .is-done .cpa-node { background: var(--gradient); border-color: transparent; background-origin: border-box; color: #fff; box-shadow: 0 0 30px rgba(0,212,255,0.3); }
+        .cpa-check {
+            position: absolute; right: -4px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%;
+            background: var(--primary); border: 4px solid var(--bg-card);
+        }
+        .cpa-check svg { display: block; width: 100%; height: 100%; }
+        .is-next .cpa-node { border-color: var(--primary); color: var(--primary); }
+        .is-next .cpa-node::after {
+            content: ''; position: absolute; inset: -2px; border-radius: 50%;
+            border: 2px solid var(--primary); animation: cpaPing 2.4s ease-out infinite;
+        }
+        @keyframes cpaPing { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.3); opacity: 0; } }
+        .is-goal .cpa-node { border: 2px dashed #a78bfa; color: #a78bfa; }
+        .cpa-status { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; }
+        .is-done .cpa-status, .is-next .cpa-status { color: var(--primary); }
+        .is-goal .cpa-status { color: #a78bfa; }
+        .cpa-name { font-size: 0.92rem; font-weight: 600; line-height: 1.45; }
+        @media (max-width: 768px) {
+            .cpa { margin-top: 3.5rem; padding: 1.75rem 1.5rem; }
+            .cpa-track { --node: 68px; grid-template-columns: 1fr; }
+            .cpa-step { display: flex; align-items: center; gap: 1.25rem; text-align: left; padding: 0 0 2.5rem; }
+            .cpa-step:last-child { padding-bottom: 0; }
+            .cpa-node { margin: 0; flex-shrink: 0; font-size: 1.05rem; }
+            .cpa-check { width: 26px; height: 26px; }
+            .cpa-step:not(:last-child)::before, .cpa-step.is-done::after {
+                top: calc(var(--node) + 7px); left: calc(var(--node) / 2 - 1px);
+                width: 0; height: calc(2.5rem - 14px);
+            }
+            .cpa-step:not(:last-child)::before { border-top: 0; border-left: 2px dashed #3d3d58; }
+            .cpa-step.is-done::after { width: 4px; margin: 0 0 0 -1px; background: linear-gradient(to bottom, var(--primary), var(--secondary)); }
+            .cpa-track.waiting .is-done::after { transform: scaleY(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .is-next .cpa-node::after { animation: none; opacity: 0; }
+            .cpa-step.is-done::after { transition: none; }
+        }
     </style>
 </head>
 <body>
@@ -595,6 +659,50 @@
                 <div class="highlight-item"><i class="fas fa-video"></i> Content Creator</div>
             </div>
         </div>
+    </div>
+    <!-- CPA JOURNEY -->
+    <div class="cpa" id="cpa">
+        <div class="cpa-head">
+            <h3>My CPA Journey</h3>
+            <p class="cpa-count"><strong>1 of 4</strong> exam sections done</p>
+        </div>
+        <ol class="cpa-track">
+            <li class="cpa-step is-done">
+                <div class="cpa-node">FAR<span class="cpa-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span></div>
+                <div>
+                    <p class="cpa-status">Done</p>
+                    <p class="cpa-name">Financial Accounting and Reporting</p>
+                </div>
+            </li>
+            <li class="cpa-step is-next">
+                <div class="cpa-node">AUD</div>
+                <div>
+                    <p class="cpa-status">Up next</p>
+                    <p class="cpa-name">Auditing and Attestation</p>
+                </div>
+            </li>
+            <li class="cpa-step ">
+                <div class="cpa-node">REG</div>
+                <div>
+                    <p class="cpa-status">Then</p>
+                    <p class="cpa-name">Taxation and Regulation</p>
+                </div>
+            </li>
+            <li class="cpa-step ">
+                <div class="cpa-node">TCP</div>
+                <div>
+                    <p class="cpa-status">Final section</p>
+                    <p class="cpa-name">Tax Compliance and Planning</p>
+                </div>
+            </li>
+            <li class="cpa-step is-goal">
+                <div class="cpa-node">CPA</div>
+                <div>
+                    <p class="cpa-status">The goal</p>
+                    <p class="cpa-name">Certified Public Accountant</p>
+                </div>
+            </li>
+        </ol>
     </div>
 </section>
 <!-- EXPERIENCE -->
@@ -883,6 +991,13 @@
     setTimeout(() => {
         if (!document.querySelector('.timeline-item.visible, .skill-category.visible')) animated.forEach(reveal);
     }, 1500);
+
+    // draw the finished stretch of the CPA road when it scrolls into view
+    const cpaTrack = document.querySelector('.cpa-track');
+    cpaTrack.classList.add('waiting');
+    new IntersectionObserver((entries, obs) => {
+        if (entries.some(e => e.isIntersecting)) { cpaTrack.classList.remove('waiting'); obs.disconnect(); }
+    }, { threshold: 0.3 }).observe(cpaTrack);
 </script>
 
 </body>
